@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SS Dairy Products</title>
+
+  <!-- Google Identity -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    body { font-family: Arial; padding: 40px; }
+    .card { border:1px solid #ccc; padding:20px; margin:20px; }
+  </style>
+</head>
+
+<body>
+
+<h2>Products</h2>
+
+<button onclick="connectDrive()">Connect Drive</button>
+
+<div id="product-list"></div>
+
+<script>
+
+const CLIENT_ID = "533258080379-cv4bj7kd1k2m0flmcjv0e49egiimal76.apps.googleusercontent.com";
+
+/* 🔥 IMPORTANT: Replace with your FULL main folder ID */
+const PARENT_FOLDER_ID = "1bqinoQkVR2CYvpFSa1Tq-lGqPW6rMyd2";
+
+let accessToken = null;
+
+
+// ================= CONNECT GOOGLE DRIVE =================
+function connectDrive() {
+
+  google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: "https://www.googleapis.com/auth/drive.readonly",
+    callback: (response) => {
+      accessToken = response.access_token;
+      loadProducts();
+    }
+  }).requestAccessToken();
+}
+
+
+// ================= LOAD PRODUCTS =================
+async function loadProducts() {
+
+  if (!accessToken) return;
+
+  const container = document.getElementById("product-list");
+  container.innerHTML = "<p>Loading products...</p>";
+
+  try {
+
+    // 1️⃣ Get product folders inside main folder
+    const folderRes = await fetch(
+      `https://www.googleapis.com/drive/v3/files?q='${PARENT_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder'`,
+      {
+        headers: { Authorization: "Bearer " + accessToken }
+      }
+    );
+
+    const folderData = await folderRes.json();
+    container.innerHTML = "";
+
+    if (!folderData.files || folderData.files.length === 0) {
+      container.innerHTML = "<p>No products found.</p>";
+      return;
+    }
+
+    // 2️⃣ Loop through each product folder
+    for (let folder of folderData.files) {
+
+      // Find product.json inside folder
+      const jsonRes = await fetch(
+        `https://www.googleapis.com/drive/v3/files?q='${folder.id}' in parents and name='product.json'`,
+        {
+          headers: { Authorization: "Bearer " + accessToken }
+        }
+      );
+
+      const jsonData = await jsonRes.json();
+      if (!jsonData.files || jsonData.files.length === 0) continue;
+
+      const fileId = jsonData.files[0].id;
+
+      // 3️⃣ Get product.json content
+      const productRes = await fetch(
+        `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+        {
+          headers: { Authorization: "Bearer " + accessToken }
+        }
+      );
+
+      const product = await productRes.json();
+
+      // 4️⃣ Render product card
+      container.innerHTML += `
+        <div class="card">
+          <img src="${product.imageUrl}" width="200">
+          <h3>${product.name}</h3>
+          <p>₹${product.price}</p>
+          <p>${product.description}</p>
+        </div>
+      `;
+    }
+
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = "<p>Error loading products.</p>";
+  }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Milk - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="profile.js">
+
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">
+            <span class="logo-icon">
+                <img class="Logo_image" src="Images/SS_Logo.png">
+            </span> SS Milk
+        </div>
+        
+        <div class="nav-icons">
+            <!-- Cart -->
+            <button class="icon-btn" id="cart-btn">
+                🛒 <span id="cart-badge" class="badge hidden">0</span>
+            </button>
+
+            
+            <button class="icon-btn" id="cart-btn" href="'index.html">
+                <!-- <img class="setting_icon" src="Images/Setting_icon.png" alt="Settings" width="30" height="30"> -->
+                <div><i class="fa fa-home"></i></div>
+            </button>
+        
+            <!-- Profile -->
+            <span class="user-name" id="display-name">Member</span>
+            <!-- Login Button -->
+            <button id="btn-login" class="btn-login">
+                Login
+            </button>
+            <div id="nav-profile" class="profile-menu hidden" title="Click to Logout">
+                <button class="icon-btn profile-btn"><i class="fa fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</header>

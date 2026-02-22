@@ -1,0 +1,19 @@
+:root {
+    /* TRUST BLUE PALETTE */
+    --primary-color: #007bff;  /* Main Blue */
+    --primary-dark: #0056b3;   /* Darker Blue for hover */
+    --accent-bg: #e3f2fd;      /* Light Blue Backgrounds */
+    
+    --text-dark: #2c2e3e;
+    --text-light: #7a7a7a;
+    --bg-grey: #f4f6f8;
+    --white: #ffffff;
+    
+    --shadow-soft: 0 10px 30px rgba(0, 123, 255, 0.1); 
+    --shadow-hover: 0 15px 35px rgba(0, 123, 255, 0.15);
+}
+
+body{
+    background-color: var(--bg-grey); 
+    color: var(--text-dark);
+}
